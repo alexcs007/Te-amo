@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña linda ❤️</title>
+    <style>
+        :root {
+            --color-primario: #ff4d6d;
+            --color-fondo: #fff0f3;
+            --color-sobre: #ff8fa3;
+            --color-solapa: #ffb3c1;
+            --color-carta: #ffe5ec; 
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--color-fondo);
+            font-family: 'Comic Sans MS', 'cursive', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            width: 90%;
+            max-width: 400px;
+            z-index: 10;
+            border: 2px dashed var(--color-primario);
+        }
+
+        .snoopy-img {
+            width: 100%;
+            max-width: 150px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .snoopy-letter-img {
+            width: 80px;
+            margin-top: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1 { color: #d63384; font-size: 1.4rem; margin: 10px 0; }
+
+        .buttons { display: flex; justify-content: space-around; margin-top: 15px; }
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        #btnSi { background-color: var(--color-primario); color: white; box-shadow: 0 5px 15px rgba(255,77,109,0.4); }
+        #btnNo { background-color: #adb5bd; color: white; position: relative; }
+
+        /* --- SOBRE --- */
+        .envelope-wrapper {
+            display: none;
+            cursor: pointer;
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background-color: var(--color-sobre);
+            margin: 30px auto 10px;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 4;
+            border-top: 100px solid var(--color-solapa);
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            transform-origin: top;
+            transition: all 0.6s ease;
+        }
+
+        /* --- CARTA ROSADA --- */
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 5%;
+            width: 90%;
+            height: 90%;
+            background: var(--color-carta);
+            z-index: 2;
+            transition: all 0.7s ease;
+            padding: 15px;
+            box-sizing: border-box;
+            color: #444;
+            border: 2px solid #ffc2d1;
+            border-radius: 10px;
+            overflow-y: auto; 
+            opacity: 0; 
+        }
+
+        .letter strong { color: var(--color-primario); display: block; margin-bottom: 8px; }
+        .letter p { line-height: 1.4; font-size: 0.85rem; margin: 0; text-align: left; }
+
+        /* Estilo del Link de Música */
+        .music-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #d63384;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--color-primario);
+            padding-bottom: 2px;
+        }
+
+        /* --- ESTADO ABIERTO --- */
+        .envelope-wrapper.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .letter {
+            bottom: 100px;
+            height: 320px; /* Aumentado un poco para el link */
+            z-index: 5;
+            opacity: 1; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 6;
+            font-size: 40px;
+            transition: 0.4s;
+        }
+
+        .envelope-wrapper.open .heart-seal {
+            opacity: 0;
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .decor { position: absolute; top: -10%; animation: fall linear forwards; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="descarga.jpg" alt="Snoopy Inicial" class="snoopy-img">
+        <h1 id="textoPrincipal">¿Quieres ser mi novia? ❤️</h1>
+        
+        <div class="buttons" id="botones">
+            <button id="btnSi" onclick="aceptar()">¡SÍ! 😍</button>
+            <button id="btnNo" onmouseover="escapar(this)" onclick="escapar(this)">No 😢</button>
+        </div>
+
+        <div class="envelope-wrapper" id="sobre" onclick="toggleCarta()">
+            <div class="heart-seal">❤️</div>
+            <div class="letter">
+                <strong>¡Hola, mi vida!</strong>
+                <p>Tal vez no es la manera en la que esperaba pedirte esto, pero al menos lo haré de una forma diferente.<br><br>
+                Desde que llegaste, cada día es más bonito. No tienes idea de cuánto me haces sonreír y de lo bien que me haces sentir.<br><br>
+                Eres lo mejor que me pudo pasar y, como siempre te lo digo mi amor, quiero todo contigo 🌷.<br><br>
+                Eres como el refugio de Snoopy: mi lugar seguro y feliz. 🐾<br><br>
+                Prometo hacerte la niña más feliz del mundo, mi psicóloga hermosa. 🌹</p>
+                
+                <a href="http://youtube.com/watch?v=5UIOcbfEYxI&list=RD5UIOcbfEYxI&start_radio=1" target="_blank" class="music-link">🎵 Escucha esto... (Soy Yo)</a>
+                
+                <img src="corazon.gif" class="snoopy-letter-img">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function escapar(btn) {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = "absolute";
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        function aceptar() {
+            document.querySelector('.snoopy-img').src = "descarga.gif";
+            document.getElementById('textoPrincipal').innerText = "¡Siii! Me haces el más feliz del mundo 🌎❤️";
+            document.getElementById('botones').style.display = "none";
+            document.getElementById('sobre').style.display = "block";
+        }
+
+        function toggleCarta() {
+            document.getElementById('sobre').classList.toggle('open');
+        }
+
+        function lluvia() {
+            const emojis = ['🌸', '❤️', '🌹', '✨'];
+            const item = document.createElement('div');
+            item.classList.add('decor');
+            item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.fontSize = Math.random() * 20 + 10 + "px";
+            item.style.animationDuration = Math.random() * 3 + 2 + "s";
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 5000);
+        }
+        setInterval(lluvia, 300);
+    </script>
+</body>
+</html>
